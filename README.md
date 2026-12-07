@@ -1,291 +1,380 @@
-# MAG-01: 3D Helical Magnetic Microrobot Design and Computational Locomotion Modelling
 
-**Project type:** Independent computational engineering project  
-**Domain:** Mechatronics | Microrobotics | Hydrodynamics | Magnetic Actuation  
-**CAD software:** Autodesk Fusion 360  
-**Programming language:** Python 3  
-**Model:** Resistive Force Theory (RFT) with simplified magnetic rotational dynamics  
-**Project status:** CAD design and computational modelling completed; experimental validation not performed.
+# MAG-01 — 3D Helical Magnetic Microrobot Design and Viscous Locomotion Simulation
+
+**An independent CAD and computational modelling project**
 
 ---
 
 ## 1. Project Overview
 
-MAG-01 is an independent engineering project focused on the CAD design and computational investigation of a three-dimensional helical magnetic microrobot.
+MAG-01 is an independent engineering project focused on the geometric design and computational modelling of a helical microrobot intended to investigate magnetically driven locomotion in a low-Reynolds-number viscous environment.
 
-The project explores how a rotating helical structure can generate translational motion in a viscous fluid through rotation–translation coupling. A simplified magnetic actuation model is also developed to investigate synchronous rotation, phase lag and step-out behaviour under an externally applied rotating magnetic field.
+The project combines:
 
-The work combines parametric CAD geometry, low-Reynolds-number hydrodynamic modelling, numerical simulation and parameter studies using Python.
+- Three-dimensional CAD modelling using Autodesk Fusion 360.
+- Parametric helical geometry.
+- Hydrodynamic modelling using Resistive Force Theory (RFT).
+- Rotation–translation coupling analysis.
+- Simplified magnetic actuation and step-out analysis.
+- Numerical convergence and model-consistency checks.
+- Parameter studies involving fluid viscosity and magnetic field strength.
 
-The project is intended as a computational engineering study of helical microswimmer principles. It is not a fabricated or experimentally tested microrobot.
+The computational model investigates how rotation of a helical structure can generate translation through hydrodynamic coupling.
+
+**Project status:** Independent computational modelling study. No physical prototype or experimental validation has been completed.
+
+---
 
 ## 2. Research Motivation
 
-Helical microswimmers are an important class of magnetically actuated microrobotic systems. Their propulsion mechanism is inspired by the helical motion of microorganisms such as bacteria.
+Helical microorganisms such as bacteria use rotating flagella to generate motion in viscous environments.
 
-At sufficiently low Reynolds numbers, reciprocal motion does not produce net propulsion in the same way as it does at macroscopic scales. A rotating helical structure, however, can couple rotational motion to translation through the surrounding fluid.
+At sufficiently small scales, viscous forces become dominant over inertial forces. This makes conventional intuition about swimming and propulsion at larger scales less applicable.
 
-Magnetic actuation offers a potential method of remotely controlling the orientation and rotation of small robotic structures.
+Artificial helical microswimmers are therefore an interesting subject in microrobotics research.
 
-Understanding the relationship between geometry, hydrodynamic resistance, rotational frequency, magnetic torque and fluid viscosity is therefore important when studying helical microswimmer behaviour.
+MAG-01 explores the underlying engineering principles of this type of locomotion through CAD design, mathematical modelling and numerical simulation.
 
-MAG-01 investigates these relationships through a simplified computational model.
+The project is motivated by research into magnetically actuated mobile microrobots, including potential biomedical applications. It does not demonstrate operation inside blood vessels or biological clot disruption.
+
+---
 
 ## 3. Project Objectives
 
-The main objectives are:
+1. Develop a three-dimensional helical microrobot geometry.
+2. Define nominal geometric parameters for the helix and terminal head.
+3. Implement a parametric geometry model in Python.
+4. Estimate hydrodynamic resistance coefficients using Resistive Force Theory.
+5. Investigate rotation–translation coupling.
+6. Estimate synchronous magnetic rotation limits using a simplified torque balance.
+7. Simulate phase lag and asynchronous rotation beyond step-out.
+8. Study the effects of viscosity and magnetic field strength.
+9. Perform numerical convergence and consistency checks.
+10. Document the assumptions and limitations of the computational model.
 
-1. Develop a three-dimensional helical microrobot geometry in Autodesk Fusion 360.
-2. Establish a parametric representation of the helical structure using Python.
-3. Calculate approximate hydrodynamic resistance coefficients using Resistive Force Theory.
-4. Investigate rotation–translation coupling and predicted swimming speed.
-5. Develop a simplified magnetic torque and rotational phase-lag model.
-6. Estimate the synchronous-to-asynchronous transition and step-out frequency.
-7. Study the influence of fluid viscosity and magnetic-field strength.
-8. Perform numerical consistency checks and document model limitations.
+---
 
-## 4. CAD Design and Geometry
+## 4. CAD Design
 
-The microrobot consists of a helical filament and a spherical terminal head.
+### 4.1 CAD software
 
-The terminal head is represented as a proposed magnetic component in the computational design. Its actual magnetic material properties have not been measured or experimentally characterised.
+- Autodesk Fusion 360
+- Three-dimensional solid modelling
+- STL geometry export
 
-### 4.1 Nominal design parameters
+The CAD model consists of a helical filament and a spherical terminal head intended to represent a proposed magnetic actuation component.
+
+The head's magnetic material properties have not been experimentally characterised. Its magnetic role is a modelling assumption rather than a demonstrated material property.
+
+### 4.2 Nominal geometric parameters
 
 | Parameter | Symbol | Nominal value |
 |---|---|---:|
 | Helix radius | R | 5 µm |
 | Helix diameter | 2R | 10 µm |
 | Helical pitch | P | 20 µm |
-| Filament radius | a | 1 µm |
-| Filament diameter | 2a | 2 µm |
 | Number of turns | N | 4 |
 | Axial helix length | NP | 80 µm |
+| Filament radius | a | 1 µm |
+| Filament diameter | 2a | 2 µm |
 | Head radius | r_h | 4 µm |
 | Head diameter | 2r_h | 8 µm |
 
-These are nominal design parameters. Individual feature dimensions should be distinguished from overall CAD bounding-box measurements.
+These are the nominal dimensions used in the computational geometry model. They should not be interpreted as independently verified measurements of every CAD feature.
 
-### 4.2 Parametric helix representation
+### 4.3 CAD images
 
-The helical centreline is represented by:
+Add the actual Fusion 360 screenshots to the repository and use these paths:
 
-\[
-x(\theta)=R\cos\theta
-\]
+- `CAD/Screenshots/MAG01_Isometric_View.png`
+- `CAD/Screenshots/MAG01_Front_View.png`
+- `CAD/Screenshots/MAG01_Side_View.png`
+- `CAD/Screenshots/MAG01_Top_View.png`
 
-\[
-y(\theta)=R\sin\theta
-\]
+Example:
 
-\[
-z(\theta)=\frac{P\theta}{2\pi}
-\]
+![MAG-01 CAD isometric view](CAD/Screenshots/MAG01_Isometric_View.png)
+
+*Figure 1. Isometric view of the MAG-01 helical microrobot CAD model.*
+
+![MAG-01 CAD front view](CAD/Screenshots/MAG01_Front_View.png)
+
+*Figure 2. Front view of the CAD geometry.*
+
+![MAG-01 CAD side view](CAD/Screenshots/MAG01_Side_View.png)
+
+*Figure 3. Side view of the CAD geometry.*
+
+![MAG-01 CAD top view](CAD/Screenshots/MAG01_Top_View.png)
+
+*Figure 4. Top view of the CAD geometry.*
+
+**Note:** These figures should be the actual project screenshots, not illustrative or generated images.
+
+---
+
+## 5. Mathematical Model
+
+### 5.1 Parametric helical geometry
+
+The helical centreline is defined by:
+
+```text
+x(θ) = R cos(θ)
+
+y(θ) = R sin(θ)
+
+z(θ) = P θ / (2π)
+```
 
 where:
 
-\[
-0\leq\theta\leq2\pi N
-\]
+- R = helix radius
+- P = axial pitch
+- θ = angular parameter
+
+For four complete turns:
+
+```text
+0 ≤ θ ≤ 8π
+```
 
 The nominal axial length is:
 
-\[
-L=NP=4(20)=80\ \mu m
-\]
+```text
+L = N × P
 
-### 4.3 CAD deliverables
+L = 4 × 20 µm
 
-The CAD directory contains the available design and exchange files:
+L = 80 µm
+```
 
-- Native Fusion 360 design (`.f3d`).
-- STEP solid-model export (`.step`).
-- STL mesh export (`.stl`).
-- CAD screenshots showing different views.
-- CAD export and design notes.
+The Python geometry implementation generates the helical centreline from these parameters.
 
-The STEP and STL exports were inspected for solid and mesh connectivity. These checks establish geometric connectivity in the exported models, not physical joint strength or material bonding.
+### 5.2 Low-Reynolds-number flow
 
-## 5. Mathematical and Physical Model
+The Reynolds number is used to compare inertial and viscous effects.
 
-### 5.1 Low-Reynolds-number hydrodynamics
-
-The model assumes a viscous Newtonian fluid and investigates motion in a low-Reynolds-number regime.
-
-The Reynolds number is:
-
-\[
-Re=\frac{\rho UL}{\mu}
-\]
+```text
+Re = ρ U L / μ
+```
 
 where:
 
-- \(\rho\) is fluid density,
-- \(U\) is characteristic translational velocity,
-- \(L\) is characteristic length,
-- \(\mu\) is dynamic viscosity.
+- ρ = fluid density
+- U = characteristic translational velocity
+- L = characteristic length
+- μ = dynamic viscosity
 
-The nominal reference fluid properties are:
+For rotational motion, a corresponding rotational Reynolds number is estimated as:
 
-| Parameter | Value |
+```text
+Re_rot = ρ Ω L² / μ
+```
+
+where Ω is angular velocity in radians per second.
+
+The model uses water-like reference fluid properties:
+
+| Property | Value |
 |---|---:|
 | Dynamic viscosity | 1.0 × 10⁻³ Pa·s |
 | Density | 1000 kg/m³ |
 
-These are reference modelling inputs, not measured properties of a specific biological environment.
+These are reference modelling inputs, not measured properties of a particular biological environment.
 
-### 5.2 Resistive Force Theory
+### 5.3 Resistive Force Theory
 
-Resistive Force Theory (RFT) approximates the hydrodynamic force acting on a slender filament by resolving local motion into components parallel and perpendicular to the filament tangent.
+Resistive Force Theory (RFT) approximates the hydrodynamic force acting on a slender filament by resolving local velocity into components parallel and perpendicular to the filament tangent.
 
 The local force per unit length is represented by:
 
-\[
-\mathbf f=
--\xi_{\parallel}\mathbf v_{\parallel}
--\xi_{\perp}\mathbf v_{\perp}
-\]
+```text
+f = -ξ_parallel v_parallel t
+    -ξ_perpendicular v_perpendicular n
+```
 
 where:
 
-- \(\xi_{\parallel}\) is the parallel drag coefficient,
-- \(\xi_{\perp}\) is the perpendicular drag coefficient,
-- \(\mathbf v_{\parallel}\) and \(\mathbf v_{\perp}\) are local velocity components.
+- ξ_parallel = parallel drag coefficient
+- ξ_perpendicular = perpendicular drag coefficient
+- v_parallel = local velocity parallel to the filament
+- v_perpendicular = local velocity perpendicular to the filament
+- t and n = local tangent and perpendicular directions
 
-The local contributions are integrated along the helical filament to obtain approximate hydrodynamic resistance coefficients.
+The local contributions are integrated along the helical filament to estimate hydrodynamic resistance coefficients.
 
-### 5.3 Rotation–translation coupling
+RFT is an approximate model. It does not fully resolve three-dimensional fluid flow or hydrodynamic interactions between separate parts of the robot.
+
+### 5.4 Rotation–translation coupling
 
 The hydrodynamic resistance relationship is written as:
 
-\[
-\begin{bmatrix}
-F\\
-T
-\end{bmatrix}
-=
-\begin{bmatrix}
-A&-C\\
--C&D
-\end{bmatrix}
-\begin{bmatrix}
-U\\
-\Omega
-\end{bmatrix}
-\]
+```text
+[F]   [ A  -C ] [ U     ]
+[T] = [ -C  D ] [ Ω     ]
+```
 
 where:
 
-- \(F\) is axial force,
-- \(T\) is axial torque,
-- \(A\) is translational resistance,
-- \(C\) is rotation–translation coupling,
-- \(D\) is rotational resistance,
-- \(U\) is axial translational velocity,
-- \(\Omega\) is angular velocity.
+- F = axial force
+- T = axial torque
+- U = translational velocity
+- Ω = angular velocity
+- A = translational resistance coefficient
+- C = rotation–translation coupling coefficient
+- D = rotational resistance coefficient
 
 For force-free swimming:
 
-\[
-F=0
-\]
+```text
+F = 0
+```
 
 Therefore:
 
-\[
-U=\frac{C}{A}\Omega
-\]
+```text
+0 = A U - C Ω
+```
 
-This relationship is used to calculate the predicted translational velocity from the rotation rate.
+and:
+
+```text
+U = (C / A) Ω
+```
+
+Since:
+
+```text
+Ω = 2πf
+```
+
+the predicted swimming speed is:
+
+```text
+U = (C / A) × 2πf
+```
+
+where f is the rotation frequency in revolutions per second (Hz).
+
+The sign of C determines the direction of translation under the selected coordinate and rotation convention.
+
+### 5.5 Effective rotational resistance
 
 The effective rotational resistance under the force-free condition is:
 
-\[
-D_{\mathrm{eff}}=D-\frac{C^2}{A}
-\]
+```text
+D_eff = D - C² / A
+```
 
-### 5.4 Spherical-head contribution
+This coefficient is used in the simplified magnetic torque balance.
 
-The model includes approximate translational and rotational Stokes drag contributions from a spherical head:
+### 5.6 Magnetic torque and step-out frequency
 
-\[
-A_{\mathrm{head}}=6\pi\mu r_h
-\]
+The magnetic torque magnitude for a magnetic moment in a uniform magnetic field is:
 
-\[
-D_{\mathrm{head}}=8\pi\mu r_h^3
-\]
-
-The head is treated as centred on the rotation axis in this approximation. Off-axis orbital rotational drag and head–filament hydrodynamic interactions are not included.
-
-### 5.5 Magnetic actuation model
-
-The simplified magnetic actuation model considers the torque on an assumed magnetic moment in an external magnetic field:
-
-\[
-T_m=mB\sin\phi
-\]
+```text
+T_m = m B sin(φ)
+```
 
 where:
 
-- \(m\) is magnetic moment,
-- \(B\) is magnetic-field magnitude,
-- \(\phi\) is the phase difference between the magnetic moment and applied field.
+- m = magnetic moment magnitude
+- B = magnetic flux density
+- φ = angular phase difference between the magnetic moment and the field
 
-The approximate step-out condition is:
+The maximum available magnetic torque is:
 
-\[
-mB=D_{\mathrm{eff}}\Omega_{\mathrm{so}}
-\]
+```text
+T_m,max = m B
+```
+
+For the simplified synchronous rotation model:
+
+```text
+T_drag = D_eff Ω
+```
+
+At the step-out threshold:
+
+```text
+m B = D_eff Ω_so
+```
 
 Thus:
 
-\[
-f_{\mathrm{so}}=
-\frac{mB}{2\pi D_{\mathrm{eff}}}
-\]
+```text
+Ω_so = m B / D_eff
+```
 
-The magnetic moment used in the illustrative simulations is an assumed model input. It is not a measured property of the CAD head.
+and:
 
-The dynamic phase-lag model investigates the response below and above the predicted synchronous-rotation threshold.
+```text
+f_so = m B / (2π D_eff)
+```
+
+The magnetic moment is an assumed model input, not a measured property of the CAD head.
+
+---
 
 ## 6. Python Implementation
 
-The computational work is divided into separate modules.
+The computational implementation is organised into separate modules.
 
-| File | Function |
+| File | Purpose |
 |---|---|
-| `geometry.py` | Generates and validates the parametric helical geometry |
-| `hydrodynamics.py` | Calculates local drag coefficients and hydrodynamic resistance |
-| `locomotion.py` | Calculates predicted translation from rotational motion |
-| `magnetic_actuation.py` | Investigates magnetic actuation relationships |
-| `magnetic_sensitivity.py` | Studies the effect of assumed magnetic moment and field strength |
-| `magnetic_dynamics.py` | Simulates rotational phase lag and step-out behaviour |
-| `magnetic_parameter_study.py` | Studies viscosity and magnetic-field parameter variations |
-| `model_validation.py` | Performs numerical consistency and low-Reynolds-number checks |
+| `geometry.py` | Generates and checks parametric helical geometry |
+| `hydrodynamics.py` | Estimates hydrodynamic resistance coefficients using RFT |
+| `locomotion.py` | Calculates force-free swimming speed from rotation–translation coupling |
+| `magnetic_sensitivity.py` | Estimates analytical magnetic step-out behaviour and magnetic-moment sensitivity |
+| `magnetic_dynamics.py` | Simulates simplified magnetic phase lag and asynchronous rotation |
+| `magnetic_parameter_study.py` | Studies the effects of viscosity and magnetic field strength |
+| `model_validation.py` | Performs numerical and consistency checks |
 
-The scripts use Python 3 with NumPy, SciPy, Matplotlib and Pandas.
+### 6.1 Main computational workflow
 
-## 7. Computational Results
+1. Generate the parametric helical geometry.
+2. Calculate local drag coefficients.
+3. Integrate local hydrodynamic contributions along the filament.
+4. Estimate the resistance coefficients A, C and D.
+5. Calculate effective rotational resistance.
+6. Calculate force-free translational velocity.
+7. Estimate analytical magnetic step-out frequency.
+8. Simulate phase response below and above step-out.
+9. Investigate selected viscosity and magnetic field conditions.
+10. Perform numerical convergence and consistency checks.
 
-### 7.1 Hydrodynamic resistance
+---
 
-For the nominal geometry, reference fluid viscosity and an 800-point numerical discretisation, the head-inclusive model produced:
+## 7. Numerical Results
 
-| Coefficient | Calculated value |
+### 7.1 Hydrodynamic coefficients
+
+For the nominal geometry, the 800-point hydrodynamic calculation produced:
+
+| Quantity | Calculated value |
 |---|---:|
-| A | 7.716835 × 10⁻⁷ N·s/m |
-| C | 6.504292 × 10⁻¹³ N·s |
-| D | 1.597391 × 10⁻¹⁷ N·m·s |
+| Parallel drag coefficient | 3.302357 × 10⁻³ N·s/m² |
+| Perpendicular drag coefficient | 5.230242 × 10⁻³ N·s/m² |
+| A_filament | 6.962852 × 10⁻⁷ N·s/m |
+| C_filament | 6.504292 × 10⁻¹³ N·s |
+| D_filament | 1.436542 × 10⁻¹⁷ N·m·s |
+| A_head | 7.539822 × 10⁻⁸ N·s/m |
+| D_head | 1.608495 × 10⁻¹⁸ N·m·s |
+| A_total | 7.716835 × 10⁻⁷ N·s/m |
+| C_total | 6.504292 × 10⁻¹³ N·s |
+| D_total | 1.597391 × 10⁻¹⁷ N·m·s |
 | D_eff | 1.542569 × 10⁻¹⁷ N·m·s |
 
-The calculated resistance matrix was positive definite for the tested nominal case.
+The head contribution is included through approximate translational and rotational Stokes drag terms.
+
+The spherical head is assumed to be centred on the rotation axis. Its contribution to the rotation–translation coupling coefficient is neglected.
 
 ### 7.2 Numerical convergence
 
-The hydrodynamic resistance calculation was repeated using different discretisation sizes.
+The hydrodynamic calculation was evaluated using different discretisation point counts.
 
-| Number of points | A (N·s/m) | C (N·s) | D (N·m·s) |
+| Points | A (N·s/m) | C (N·s) | D (N·m·s) |
 |---:|---:|---:|---:|
 | 200 | 7.713012 × 10⁻⁷ | 6.490963 × 10⁻¹³ | 1.591573 × 10⁻¹⁷ |
 | 400 | 7.716074 × 10⁻⁷ | 6.501638 × 10⁻¹³ | 1.596232 × 10⁻¹⁷ |
@@ -293,121 +382,239 @@ The hydrodynamic resistance calculation was repeated using different discretisat
 | 1600 | 7.717024 × 10⁻⁷ | 6.504954 × 10⁻¹³ | 1.597681 × 10⁻¹⁷ |
 | 3200 | 7.717072 × 10⁻⁷ | 6.505119 × 10⁻¹³ | 1.597753 × 10⁻¹⁷ |
 
-The resistance coefficients approach stable values as the number of discretisation points increases. This is a numerical convergence check, not experimental validation or proof of RFT accuracy.
+The coefficients approach stable values as the number of discretisation points increases.
 
-### 7.3 Magnetic step-out simulation
+The approximate changes between 800 and 3200 points were:
 
-For the illustrative assumptions:
+- A: 0.0031%
+- C: 0.0127%
+- D: 0.0227%
 
-- Magnetic moment: \(m=10^{-14}\ \mathrm{A\,m^2}\)
-- Magnetic field: \(B=10\ \mathrm{mT}\)
-- Effective rotational resistance: \(D_{\mathrm{eff}}=1.542569\times10^{-17}\ \mathrm{N\,m\,s}\)
+This is a numerical discretisation convergence check. It does not establish the physical accuracy of RFT.
 
-The analytical step-out estimate is approximately:
+### 7.3 Analytical magnetic step-out estimate
 
-\[
-f_{\mathrm{so}}=1.031753\ \mathrm{Hz}
-\]
+For the illustrative parameter set:
 
-The simplified phase-lag simulation showed synchronous rotation below the predicted threshold and asynchronous behaviour above it.
+```text
+Magnetic moment, m = 1 × 10⁻¹⁴ A·m²
 
-Selected simulated results:
+Magnetic field, B = 10 mT
 
-| Frequency ratio | Field frequency (Hz) | Mean body frequency (Hz) | Mean speed (µm/s) |
+Effective rotational resistance,
+D_eff = 1.542569 × 10⁻¹⁷ N·m·s
+```
+
+The analytical step-out estimate is:
+
+```text
+f_so = 1.031753 Hz
+```
+
+This is a model prediction based on the assumed magnetic moment and field strength. It is not an experimentally measured operating limit.
+
+### 7.4 Dynamic phase-lag simulation
+
+The simplified phase-dynamics model produced the following illustrative frequency response:
+
+| Frequency ratio | Field frequency (Hz) | Mean body frequency (Hz) | Mean speed (µm/s) | Regime |
+|---:|---:|---:|---:|---|
+| 0.25 | 0.25794 | 0.25794 | 1.36602 | Synchronous |
+| 0.75 | 0.77381 | 0.77381 | 4.09805 | Synchronous |
+| 0.95 | 0.98017 | 0.98017 | 5.19087 | Synchronous |
+| 1.00 | 1.03175 | 1.03164 | 5.46347 | Threshold |
+| 1.05 | 1.08334 | 0.72872 | 3.85921 | Asynchronous |
+| 1.25 | 1.28969 | 0.51576 | 2.73142 | Asynchronous |
+| 2.00 | 2.06351 | 0.27666 | 1.46514 | Asynchronous |
+
+Below step-out, the simulated body rotation follows the applied field rotation.
+
+Above step-out, the body no longer maintains continuous synchronous rotation. The model represents this through phase slips and reduced mean body rotation.
+
+These are simulation results, not experimental measurements.
+
+### 7.5 Viscosity and magnetic field parameter study
+
+The parameter study used:
+
+```text
+Magnetic moment = 1 × 10⁻¹⁴ A·m²
+
+Viscosity values:
+0.5, 1.0, 2.0 and 5.0 mPa·s
+
+Magnetic field values:
+5, 10 and 20 mT
+```
+
+Predicted analytical step-out frequencies:
+
+| Viscosity (mPa·s) | 5 mT (Hz) | 10 mT (Hz) | 20 mT (Hz) |
 |---:|---:|---:|---:|
-| 0.25 | 0.25794 | 0.25794 | 1.36602 |
-| 0.75 | 0.77381 | 0.77381 | 4.09805 |
-| 0.95 | 0.98017 | 0.98017 | 5.19087 |
-| 1.00 | 1.03175 | 1.03164 | 5.46347 |
-| 1.05 | 1.08334 | 0.72872 | 3.85921 |
-| 1.25 | 1.28969 | 0.51576 | 2.73142 |
-| 2.00 | 2.06351 | 0.27666 | 1.46514 |
-
-These values are predictions from the simplified computational model under assumed magnetic properties. They are not measured swimming speeds.
-
-### 7.4 Parameter study
-
-The parameter study examined changes in fluid viscosity and magnetic-field strength while holding the illustrative magnetic moment fixed.
+| 0.5 | 1.03175 | 2.06351 | 4.12701 |
+| 1.0 | 0.51588 | 1.03175 | 2.06351 |
+| 2.0 | 0.25794 | 0.51588 | 1.03175 |
+| 5.0 | 0.10318 | 0.20635 | 0.41270 |
 
 The model predicts:
 
-- Increasing viscosity increases hydrodynamic resistance and reduces the step-out frequency.
-- Increasing magnetic-field strength increases available magnetic torque and raises the step-out frequency.
-- At a fixed synchronous rotation frequency, the idealised linear RFT model predicts viscosity-independent speed for unchanged geometry and fluid assumptions.
+- Increasing viscosity increases hydrodynamic resistance and reduces step-out frequency.
+- Increasing magnetic field strength increases the available magnetic torque and increases step-out frequency.
+- In the idealised linear synchronous model, the force-free speed at a fixed rotation frequency is independent of viscosity because the hydrodynamic resistance coefficients scale together.
 
-These trends apply to the assumptions of the present model and should not be interpreted as validated performance in blood or confined biological environments.
+These conclusions apply within the assumptions of the model.
 
-## 8. Numerical Checks and Validation
+---
 
-The following computational checks were performed:
+## 8. Numerical Checks and Model Consistency
 
-1. **Geometry checks:** Nominal dimensions and generated parametric geometry were checked in Python.
-2. **Resistance-matrix check:** Positive definiteness was evaluated for tested cases.
-3. **Numerical convergence:** Resistance coefficients were compared at 200, 400, 800, 1600 and 3200 discretisation points.
-4. **Viscosity scaling:** Resistance coefficients were checked for linear scaling with dynamic viscosity.
-5. **Reynolds-number estimates:** Translational and rotational Reynolds numbers were calculated using specified characteristic lengths.
-6. **Magnetic response:** Synchronous and asynchronous rotational behaviour was investigated in the simplified phase-lag model.
+The following checks were implemented.
 
-The maximum translational Reynolds number reported in the tested cases was approximately \(2.62\times10^{-3}\). The rotational Reynolds-number estimate depends on the characteristic length used; using the 80 µm overall length gave a maximum of approximately 0.249, while using the 5 µm helix radius gave approximately \(9.72\times10^{-4}\).
+### 8.1 Discretisation convergence
 
-These checks assess numerical consistency and the plausibility of low-Reynolds-number assumptions. They do not independently validate the physical accuracy of the model.
+The hydrodynamic coefficients were evaluated at 200, 400, 800, 1600 and 3200 points.
 
-## 9. Assumptions and Limitations
+The results approached stable values as discretisation increased.
 
-The current model has the following limitations:
+### 8.2 Resistance matrix checks
 
-- Resistive Force Theory is an approximate slender-filament hydrodynamic method.
-- The fluid is treated as an unbounded Newtonian fluid.
-- Vessel walls, confinement and nearby boundaries are not modelled.
-- Head–filament hydrodynamic interactions are omitted.
-- The spherical head is modelled using simplified Stokes drag contributions.
-- The magnetic moment is assumed rather than experimentally measured.
-- The magnetic head material and composition have not been experimentally characterised.
-- The magnetic phase-lag model is simplified and overdamped.
-- Brownian fluctuations and other microscale disturbances are not included.
-- No physical prototype has been fabricated or experimentally tested.
-- No blood-flow, biological compatibility, clot interaction or clot-disruption experiments have been conducted.
+The resistance matrix was checked for positive definiteness.
 
-Consequently, MAG-01 should be interpreted as an independent computational design and modelling study, not a validated biomedical microrobot.
+The effective rotational resistance was also checked for positive values.
 
-## 10. Installation and Execution
+These checks support mathematical consistency of the calculated resistance model.
 
-### Requirements
+### 8.3 Viscosity scaling
 
-- Python 3
+The model was checked for linear scaling of hydrodynamic resistance with dynamic viscosity.
+
+The maximum relative scaling error reported by the numerical check was approximately:
+
+```text
+4.44 × 10⁻¹⁶
+```
+
+This is consistent with floating-point numerical precision for the tested calculations.
+
+### 8.4 Reynolds number estimates
+
+The validation script calculated translational and rotational Reynolds number estimates.
+
+At 75% of the analytical step-out frequency, the reported maximum values were:
+
+| Check | Maximum value |
+|---|---:|
+| Translational Reynolds number | 2.622754 × 10⁻³ |
+| Rotational Reynolds number using 80 µm | 2.489354 × 10⁻¹ |
+| Rotational Reynolds number using 5 µm | 9.724041 × 10⁻⁴ |
+
+The characteristic length affects the rotational Reynolds number substantially.
+
+These estimates support examination of a viscous-flow approximation, but do not prove RFT accuracy or validate the physical microrobot.
+
+---
+
+## 9. Assumptions
+
+The computational study uses the following assumptions:
+
+1. The surrounding fluid is Newtonian.
+2. The fluid is treated as unbounded.
+3. The nominal fluid properties are constant.
+4. The filament geometry is rigid.
+5. The helical filament is modelled using Resistive Force Theory.
+6. Head drag is approximated using spherical Stokes drag.
+7. Hydrodynamic interactions between the head and filament are neglected.
+8. Vessel-wall and confinement effects are not included.
+9. The magnetic moment is an assumed model parameter.
+10. The magnetic field is treated as uniform.
+11. The magnetic phase-dynamics model is simplified and overdamped.
+12. Brownian fluctuations are not included.
+
+The assumed magnetic head architecture is a proposed design concept. Its composition, magnetic moment and mechanical properties have not been measured.
+
+---
+
+## 10. Limitations
+
+MAG-01 is an independent computational study and has important limitations.
+
+- No physical microrobot has been fabricated.
+- No experimental locomotion tests have been performed.
+- No magnetic moment has been measured.
+- The magnetic head material has not been characterised.
+- The head–filament mechanical connection has not been experimentally tested.
+- The model does not include full computational fluid dynamics.
+- RFT is an approximate hydrodynamic model.
+- Vessel-wall effects and confinement are neglected.
+- The model does not simulate blood as a complex biological fluid.
+- No biological compatibility or clinical safety assessment has been performed.
+- No blood clot disruption has been demonstrated.
+
+Consequently, the calculated velocities and step-out frequencies should be interpreted as model predictions under specified assumptions, not as demonstrated device performance.
+
+---
+
+## 11. Installation and Execution
+
+### 11.1 Requirements
+
+- Python 3.12
 - NumPy
 - SciPy
 - Matplotlib
 - Pandas
+- VS Code or another Python environment
 
-### Install dependencies
+### 11.2 Install dependencies
 
-From the project root directory:
+Open a terminal in the project directory and run:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install numpy scipy matplotlib pandas
 ```
 
-### Run the scripts
+### 11.3 Run the scripts
 
-Run from the project root directory:
+Run the scripts from the project root directory.
 
 ```bash
 python Python/geometry.py
+```
+
+```bash
 python Python/hydrodynamics.py
+```
+
+```bash
 python Python/locomotion.py
-python Python/magnetic_actuation.py
+```
+
+```bash
 python Python/magnetic_sensitivity.py
+```
+
+```bash
 python Python/magnetic_dynamics.py
+```
+
+```bash
 python Python/magnetic_parameter_study.py
+```
+
+```bash
 python Python/model_validation.py
 ```
 
-The scripts generate numerical outputs, CSV files and plots in the project results directories, according to their implementation.
+The scripts generate numerical outputs, CSV files and plots according to their implementation.
 
-For reproducibility, use the same input parameters and software dependencies recorded with the project.
+Some scripts depend on modules in the same Python directory. If necessary, run them from that directory or configure the Python module search path accordingly.
 
-## 11. Repository Structure
+---
+
+## 12. Repository Structure
+
+The intended repository organisation is:
 
 ```text
 MAG-01-Magnetic-Microrobot/
@@ -421,57 +628,85 @@ MAG-01-Magnetic-Microrobot/
 │   ├── geometry.py
 │   ├── hydrodynamics.py
 │   ├── locomotion.py
-│   ├── magnetic_actuation.py
 │   ├── magnetic_sensitivity.py
 │   ├── magnetic_dynamics.py
 │   ├── magnetic_parameter_study.py
 │   └── model_validation.py
 │
 ├── Results/
-│   ├── Data/
-│   └── Graphs/
+│   ├── Graphs/
+│   └── Data/
 │
 ├── Research/
-│   ├── assumptions.md
 │   ├── equations.md
+│   ├── assumptions.md
 │   └── daily_log.md
 │
-├── README.md
-├── requirements.txt
-└── .gitignore
+└── README.md
 ```
 
-## 12. References
-
-The theoretical background and modelling approach are informed by published work on flagellar hydrodynamics, helical propulsion, low-Reynolds-number swimming and magnetic microswimmers.
-
-1. J. Gray and G. J. Hancock, “The propulsion of sea-urchin spermatozoa,” *Journal of Experimental Biology*, vol. 32, pp. 802–814, 1955.
-2. J. L. Lighthill, “Flagellar hydrodynamics,” *SIAM Review*, vol. 18, no. 2, pp. 161–230, 1976.
-3. E. Lauga and T. R. Powers, “The hydrodynamics of swimming microorganisms,” *Reports on Progress in Physics*, vol. 72, 096601, 2009. DOI: 10.1088/0034-4885/72/9/096601.
-4. H. C. Fu, M. Jabbarzadeh, and F. Meshkati, “Magnetization directions and geometries of helical microswimmers for linear velocity-frequency response,” *Physical Review E*, vol. 91, 043011, 2015. DOI: 10.1103/PhysRevE.91.043011.
-5. P. H. Htet and E. Lauga, “Load-dependent resistive-force theory for helical filaments,” *Philosophical Transactions of the Royal Society A*, vol. 383, 20240260, 2025. DOI: 10.1098/rsta.2024.0260.
-6. A. Fazeli, V. Thakore, T. Ala-Nissila, and M. Karttunen, “Non-Stokesian dynamics of magnetic helical nanoswimmers under confinement,” *PNAS Nexus*, vol. 3, no. 5, pgae182, 2024. DOI: 10.1093/pnasnexus/pgae182.
-7. H. Zhou, C. C. Mayorga-Martinez, S. Pané, L. Zhang, and M. Pumera, “Magnetically Driven Micro and Nanorobots,” *Chemical Reviews*, vol. 121, no. 8, pp. 4999–5041, 2021. DOI: 10.1021/acs.chemrev.0c01234.
-
-These references provide theoretical and research context. They are not sources of experimental results claimed for MAG-01.
-
-## 13. Author Contribution and Project Status
-
-MAG-01 was developed as an independent student engineering project.
-
-The work includes:
-
-- Three-dimensional CAD design in Autodesk Fusion 360.
-- Parametric geometry implementation in Python.
-- Approximate hydrodynamic resistance modelling.
-- Rotation–translation coupling calculations.
-- Simplified magnetic actuation and phase-lag simulations.
-- Numerical convergence and consistency checks.
-- Generation and organisation of computational results.
-- Technical documentation of assumptions and limitations.
-
-**Current status:** Computational design and modelling study. Physical fabrication, experimental characterisation and experimental validation remain future work.
+Only include files that are actually present in the repository. Update this structure if the final folder organisation differs.
 
 ---
 
-*MAG-01 — Independent engineering study of helical magnetic microrobot design and computational locomotion modelling.*
+## 13. References
+
+The theoretical background of this project is informed by established work on low-Reynolds-number locomotion, flagellar hydrodynamics and slender-body approximations.
+
+1. G. I. Taylor, "Analysis of the Swimming of Microscopic Organisms," Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences, 209(1099), 1951, pp. 447–461.
+
+2. J. Gray and G. J. Hancock, "The Propulsion of Sea-Urchin Spermatozoa," Journal of Experimental Biology, 32, 1955, pp. 802–814.
+
+3. J. Lighthill, "Flagellar Hydrodynamics," SIAM Review, 18(2), 1976, pp. 161–230.
+
+4. E. Lauga and T. R. Powers, "The Hydrodynamics of Swimming Microorganisms," Reports on Progress in Physics, 72, 2009, 096601.
+
+5. H. C. Berg, *E. coli in Motion*, Springer, 2004.
+
+These references provide theoretical background. They should not be interpreted as sources of experimental results for MAG-01.
+
+---
+
+## 14. Author Contribution
+
+This project was independently developed as an engineering modelling study.
+
+The work includes:
+
+- CAD development of the helical microrobot geometry.
+- Parametric geometry implementation.
+- Python implementation of hydrodynamic resistance calculations.
+- Rotation–translation coupling analysis.
+- Simplified magnetic actuation modelling.
+- Numerical simulations and parameter studies.
+- Numerical consistency checks.
+- Technical documentation.
+
+**Author:** Riya Joseph
+
+**Project:** MAG-01 — 3D Helical Magnetic Microrobot Design and Viscous Locomotion Simulation
+
+**Project type:** Independent computational engineering project
+
+---
+
+## 15. Project Status
+
+| Work package | Status |
+|---|---|
+| CAD geometry development | Created |
+| Parametric Python geometry | Implemented |
+| Hydrodynamic resistance model | Implemented |
+| Numerical convergence study | Completed |
+| Force-free locomotion model | Implemented |
+| Analytical magnetic step-out estimate | Implemented |
+| Simplified phase-lag simulation | Implemented |
+| Magnetic parameter study | Implemented |
+| Numerical consistency checks | Implemented |
+| Physical fabrication | Not completed |
+| Experimental validation | Not completed |
+| Biological testing | Not completed |
+
+---
+
+**MAG-01 is an independent computational investigation of helical microrobot geometry, viscous locomotion and simplified magnetic actuation. Its results are numerical model predictions and have not been experimentally validated.**
