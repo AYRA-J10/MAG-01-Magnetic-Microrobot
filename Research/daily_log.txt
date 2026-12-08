@@ -1,0 +1,57 @@
+# MAG-01 Development Log
+
+## Project
+MAG-01 — 3D Helical Magnetic Microrobot Design and Viscous Locomotion Simulation
+
+## Development Record
+
+### Stage 1 — Project Setup and Geometry
+- Established the project directory structure.
+- Created a parametric helical microrobot geometry model in Python.
+- Defined nominal helix and spherical-head dimensions.
+- Developed the corresponding CAD geometry in Fusion 360.
+- Exported the CAD geometry for use in the computational workflow.
+
+### Stage 2 — Hydrodynamic Modeling
+- Implemented an approximate Resistive Force Theory (RFT) model.
+- Calculated local parallel and perpendicular drag coefficients.
+- Integrated the local contributions to estimate hydrodynamic resistance coefficients.
+- Included approximate translational and rotational drag contributions from the spherical head.
+- Evaluated rotation–translation coupling.
+
+### Stage 3 — Locomotion Modeling
+- Implemented the force-free swimming-speed relationship.
+- Examined the relationship between rotational frequency and translational speed.
+- Generated frequency-response data and plots.
+
+### Stage 4 — Magnetic Actuation
+- Implemented a simplified overdamped magnetic phase-lag model.
+- Examined synchronous rotation and asynchronous motion above step-out.
+- Compared analytical step-out predictions with simulated rotational response.
+
+### Stage 5 — Parameter Studies
+- Examined the effects of magnetic-field strength and fluid viscosity.
+- Evaluated changes in step-out frequency and predicted swimming speed.
+- Generated parameter-study data and plots.
+
+### Stage 6 — Numerical Checks
+- Performed numerical convergence checks using different discretisation sizes.
+- Checked resistance-matrix positive definiteness.
+- Checked effective rotational resistance.
+- Examined the expected viscosity scaling of hydrodynamic coefficients.
+- Estimated translational and rotational Reynolds numbers.
+
+## Current Project Status
+
+- CAD geometry and computational models developed.
+- Numerical results and plots generated.
+- Model checks completed within the assumptions of the implementation.
+- No physical prototype or experimental validation.
+- Magnetic properties are assumed model inputs, not measured properties.
+- Blood-vessel navigation and clot disruption have not been demonstrated.
+
+## Next Steps
+- Further inspect CAD exports and geometry consistency.
+- Compare model predictions with published microrobot literature.
+- Improve the hydrodynamic and magnetic models where appropriate.
+- Consider experimental validation in future work.
