@@ -1,0 +1,59 @@
+# MAG-01 CAD Export Notes
+
+## 1. Project Information
+
+Project: MAG-01 — 3D Helical Magnetic Microrobot Design and Viscous Locomotion Simulation
+
+CAD Software: Autodesk Fusion 360
+
+Design Version: v01
+
+## 2. CAD Model Description
+
+The CAD model represents a proposed helical magnetic microrobot architecture consisting of:
+
+- A helical filament/body.
+- A spherical terminal head, designated as the proposed magnetic head.
+
+The model was created in Autodesk Fusion 360 and exported into native, neutral solid-model and mesh formats.
+
+## 3. Nominal Design Parameters
+
+| Parameter | Nominal value |
+|---|---:|
+| Helix radius | 5 µm |
+| Helix diameter | 10 µm |
+| Helix pitch | 20 µm |
+| Number of turns | 4 |
+| Axial helix length | 80 µm |
+| Filament radius | 1 µm |
+| Filament diameter | 2 µm |
+| Head diameter | 8 µm |
+
+These are nominal design parameters. They should not be interpreted as independently verified measurements until the final CAD geometry has been checked.
+
+## 4. Exported Files
+
+- MAG01_Helical_Microrobot_v01.f3d — native Fusion 360 design.
+- MAG01_Helical_Microrobot_v01.step — STEP solid-model exchange file.
+- MAG01_Helical_Microrobot_v01.stl — triangulated mesh export.
+
+## 5. Model and Export Status
+
+The STEP export was inspected for solid connectivity and overall dimensions. The STL export was inspected for mesh connectivity and watertightness.
+
+The exported geometry indicates one connected solid/mesh representation. This does not establish mechanical strength, material bonding or fabrication feasibility.
+
+## 6. Engineering Scope and Limitations
+
+- The model is a computational design, not a fabricated prototype.
+- The spherical head represents a proposed magnetic-head architecture.
+- Magnetic material composition and magnetic moment have not been experimentally characterised.
+- Mechanical strength and joint durability have not been experimentally tested.
+- Physical swimming performance has not been experimentally validated.
+
+## 7. Intended Use
+
+The CAD geometry provides a design reference for the computational hydrodynamic and magnetic-actuation studies in MAG-01.
+
+Prepared as part of the MAG-01 independent engineering project.
